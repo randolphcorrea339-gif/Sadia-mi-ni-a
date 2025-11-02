@@ -1,0 +1,154 @@
+<!doctype html>
+
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sadia mi niña — Tarjeta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ffecd2;
+      --bg2: #fcb69f;
+      --accent: #ff557a;
+      --card-bg: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.25);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));font-family:Montserrat,system-ui,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding:32px;
+    }.card{
+  width:min(900px,96vw);max-width:1000px;border-radius:20px;padding:40px;position:relative;
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  display:grid;grid-template-columns: 1fr 360px;gap:30px;align-items:center;overflow:hidden;
+}
+
+.left{padding:20px}
+.right{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+
+h1{font-family:Pacifico, cursive;font-size:48px;margin:0 0 8px;color:var(--accent);}
+h2{margin:0 0 16px;font-weight:600;color:#444}
+p{margin:0 0 16px;line-height:1.5;color:#333}
+
+.name-badge{
+  display:inline-block;padding:10px 18px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ff7a9a);
+  color:white;font-weight:700;letter-spacing:0.6px;box-shadow:0 6px 18px rgba(255,85,122,0.24);
+}
+
+.photo {
+  width:320px;height:320px;border-radius:16px;background:linear-gradient(135deg,#fff 0%, #f6f6f6 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;box-shadow:0 12px 30px rgba(0,0,0,0.08);
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+.decor {
+  position:absolute;inset:0;pointer-events:none;
+}
+
+.heart{
+  position:absolute;top:18px;right:18px;width:60px;height:60px;border-radius:50%;background:var(--glass);display:flex;align-items:center;justify-content:center;
+  backdrop-filter: blur(6px);
+}
+.heart svg{width:34px;height:34px;fill:var(--accent);transform-origin:center;animation:beat 1.2s infinite;}
+@keyframes beat{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+.floating-hearts{position:absolute;left:12px;bottom:12px;display:flex;gap:10px}
+.floating-hearts .h{width:22px;height:22px;opacity:0.9}
+.h svg{width:100%;height:100%;fill:rgba(255,85,122,0.95);animation:floatUp 4s ease-in-out infinite}
+.h:nth-child(2) svg{animation-delay:0.7s}
+.h:nth-child(3) svg{animation-delay:1.4s}
+@keyframes floatUp{0%{transform:translateY(0) scale(0.9)}50%{transform:translateY(-36px) scale(1)}100%{transform:translateY(0) scale(0.9)}}
+
+.controls{display:flex;gap:8px;margin-top:14px}
+.btn{background:transparent;border:2px solid var(--accent);padding:8px 12px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn.fill{background:var(--accent);color:#fff;border-color:transparent}
+
+footer{position:absolute;left:18px;bottom:12px;font-size:12px;color:#666}
+
+@media (max-width:800px){
+  .card{grid-template-columns:1fr;}
+  .right{order:-1}
+  h1{font-size:40px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Tarjeta para Sadia">
+    <div class="left">
+      <div class="decor">
+        <div class="heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.35-9.09-6.36C-0.08 11.94 1.77 7 6 6.5 8.24 6.18 10 7.64 12 9.5c2-1.86 3.76-3.32 6-3 4.23.5 6.08 5.44 3.09 8.14C19 16.65 12 21 12 21z"/></svg>
+        </div>
+      </div><h1>Sadia mi niña</h1>
+  <div class="name-badge">Sadia — mi niña 💖</div>
+  <h2>Una tarjeta hecha con cariño</h2>
+  <p>Para los momentos dulces, para celebrar cualquier día... Esta tarjeta fue creada pensando en ti: Sadia mi niña. Guarda esto como un pequeño recordatorio de cuánto te quieren.</p>
+
+  <div class="controls">
+    <button class="btn" id="toggleMessage">Mostrar/Ocultar mensaje</button>
+    <button class="btn fill" id="downloadBtn">Descargar como PNG</button>
+  </div>
+
+  <div id="extraMessage" style="margin-top:14px;display:none;background:linear-gradient(90deg,#fff,#fff8);padding:12px;border-radius:10px;">
+    <strong>Mensaje:</strong> Nunca olvides lo especial que eres. Eres luz, fuerza y ternura.
+  </div>
+
+</div>
+
+<div class="right">
+  <div class="photo" id="photo">
+    <!-- placeholder image; reemplaza con tu propia imagen si quieres -->
+    <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Foto decorativa">
+  </div>
+  <small style="margin-top:10px;color:#666">Pulsa el corazón o los botones para ver pequeñas animaciones.</small>
+</div>
+
+<div class="floating-hearts" aria-hidden="true">
+  <div class="h"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.09-6.36C-0.08 11.94 1.77 7 6 6.5 8.24 6.18 10 7.64 12 9.5c2-1.86 3.76-3.32 6-3 4.23.5 6.08 5.44 3.09 8.14C19 16.65 12 21 12 21z"/></svg></div>
+  <div class="h"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.09-6.36C-0.08 11.94 1.77 7 6 6.5 8.24 6.18 10 7.64 12 9.5c2-1.86 3.76-3.32 6-3 4.23.5 6.08 5.44 3.09 8.14C19 16.65 12 21 12 21z"/></svg></div>
+  <div class="h"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.09-6.36C-0.08 11.94 1.77 7 6 6.5 8.24 6.18 10 7.64 12 9.5c2-1.86 3.76-3.32 6-3 4.23.5 6.08 5.44 3.09 8.14C19 16.65 12 21 12 21z"/></svg></div>
+</div>
+
+<footer>Creado con cariño • <strong>Sadia mi niña</strong></footer>
+
+  </div>  <script>
+    const toggle = document.getElementById('toggleMessage');
+    const extra = document.getElementById('extraMessage');
+    toggle.addEventListener('click', ()=>{
+      extra.style.display = extra.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // pequeño efecto en la foto al hacer click
+    const photo = document.getElementById('photo');
+    photo.addEventListener('click', ()=>{
+      photo.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.03)' },
+        { transform: 'scale(1)' }
+      ],{duration:420,easing:'ease-out'});
+    });
+
+    // Descargar tarjeta como imagen (usa html2canvas si quieres mayor fidelidad)
+    const downloadBtn = document.getElementById('downloadBtn');
+    downloadBtn.addEventListener('click', async ()=>{
+      // intento simple usando SVG foreignObject
+      const el = document.querySelector('.card');
+      const rect = el.getBoundingClientRect();
+      const svgString = `<?xml version="1.0" encoding="utf-8"?>\n`+
+        `<svg xmlns='http://www.w3.org/2000/svg' width='${rect.width}' height='${rect.height}'>`+
+        `<foreignObject width='100%' height='100%'>`+
+        new XMLSerializer().serializeToString(el) +
+        `</foreignObject></svg>`;
+
+      const blob = new Blob([svgString], {type:'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;link.download = 'sadia_mi_nina_card.svg';
+      document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+    });
+  </script></body>
+</html>
